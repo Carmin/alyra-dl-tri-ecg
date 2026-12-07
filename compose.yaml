@@ -1,0 +1,34 @@
+# =============================================================================
+# compose.yaml
+#   docker compose up --build
+# puis ouvrir http://localhost:8501
+# =============================================================================
+services:
+  api:
+    # L'image est construite une seule fois
+    build: .
+    image: tri-ecg-app
+    ports:
+      - "8000:8000"
+    environment:
+      # La liste des ECG et leurs images, rangées dans un volume
+      CHEMIN_HISTORIQUE: /donnees/historique.sqlite
+      DOSSIER_IMAGES_RECUES: /donnees/images_recues
+    volumes:
+      - donnees:/donnees
+
+  interface:
+    image: tri-ecg-app
+    pull_policy: never
+    command: ["streamlit", "run", "app/interface.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      # Dans Docker, l'interface joint l'API par le nom de son service
+      ADRESSE_API: http://api:8000
+      ADRESSE_API_NAVIGATEUR: http://localhost:8000
+    depends_on:
+      - api
+
+volumes:
+  donnees:

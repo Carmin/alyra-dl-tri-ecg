@@ -1,0 +1,20 @@
+{
+  "source": "ECG de test (pli 10), 2158 images générées",
+  "histogramme": [
+    0.164,
+    0.134,
+    0.078,
+    0.057,
+    0.043,
+    0.03,
+    0.035,
+    0.039,
+    0.057,
+    0.363
+  ],
+  "priorite_attendue": {
+    "prudent": 0.759,
+    "equilibre": 0.626,
+    "econome": 0.545
+  }
+}
