@@ -71,8 +71,6 @@ Dockerfile, compose.yaml l'image de l'application, et l'application complète en
 requirements-generation.txt   dépendances de la génération (app/requirements.txt : celles de l'application)
 ```
 
-Chaque fichier commence par un en-tête qui dit ce qu'il fait et qui l'utilise.
-
 ## L'application
 
 ### Lancer avec Docker
